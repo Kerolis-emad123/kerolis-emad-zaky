@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Appointments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0b3a52;
+            --muted: #6b7b86;
+            --card-bg: #ffffff;
+            --page-bg: #f6fbff;
+            --blue: #1e88e5;
+            --pill-radius: 14px;
+            --soft: rgba(11, 58, 82, 0.06);
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: var(--page-bg);
+            color: var(--accent);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 28px 0;
+        }
+
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        h1.page-title {
+            font-weight: 700;
+            font-size: 34px;
+            margin: 0 0 18px 0;
+            color: var(--accent);
+        }
+
+        .top-bar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .search-box {
+            min-width: 320px;
+            max-width: 520px;
+        }
+
+        .status-tabs .btn {
+            border-radius: 12px;
+            padding: 8px 18px;
+            font-weight: 600;
+        }
+
+        .status-tabs .btn.active {
+            background: var(--blue);
+            color: white;
+            box-shadow: 0 6px 18px rgba(30, 136, 229, 0.12);
+            border-color: transparent;
+        }
+
+        .status-tabs .count-badge {
+            background: white;
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-left: 8px;
+            box-shadow: 0 2px 6px rgba(12, 41, 65, 0.06);
+            border: 1px solid rgba(12, 41, 65, 0.04);
+            font-size: 13px;
+        }
+
+        .appt-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 8px 24px rgba(12, 41, 65, 0.03);
+            border: 1px solid rgba(12, 41, 65, 0.04);
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 3px 10px rgba(7, 58, 82, 0.06);
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .apt-id {
+            color: #0b77c8;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .apt-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 6px;
+            color: var(--accent);
+        }
+
+        .datetime {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .sub-info {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .contact-info i {
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .action-circles .circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 58, 82, 0.06);
+            margin-left: 8px;
+            color: var(--accent);
+            font-size: 18px;
+            border: none;
+            box-shadow: none;
+        }
+
+        .start-now {
+            color: var(--blue);
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 14px;
+        }
+
+        .badge-new {
+            background: linear-gradient(90deg, #8b6bff, #7b56ff);
+            color: #fff;
+            font-weight: 600;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+        }
+
+        .col-divider {
+            width: 1px;
+            height: 56px;
+            background: rgba(12, 41, 65, 0.04);
+            margin: 0 18px;
+        }
+
+        .compact .appt-card {
+            padding: 12px;
+        }
+
+        .compact .avatar {
+            width: 48px;
+            height: 48px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="top-bar">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <h1 class="page-title">Appointments</h1>
+
+                <div class="d-flex align-items-center status-tabs" role="tablist">
+                    <button class="btn btn-sm active" data-filter="upcoming">Upcoming <span
+                            class="count-badge">21</span></button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2" data-filter="cancelled">Cancelled <span
+                            class="count-badge">16</span></button>
+                    <button class="btn btn-sm btn-outline-secondary ms-2" data-filter="completed">Completed <span
+                            class="count-badge">214</span></button>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <div class="search-box">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                        <input id="searchInput" type="text" class="form-control border-start-0" placeholder="Search">
+                    </div>
+                </div>
+
+                <div class="btn-group" role="group" aria-label="Views">
+                    <button id="btnGrid" type="button" class="btn btn-outline-secondary" title="Grid view"><i
+                            class="bi bi-grid-fill"></i></button>
+                    <button id="btnList" type="button" class="btn btn-outline-secondary active" title="List view"><i
+                            class="bi bi-list"></i></button>
+                    <button id="btnCalendar" type="button" class="btn btn-outline-secondary" title="Calendar view"><i
+                            class="bi bi-calendar3"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between mb-3 gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-calendar3"></i></span>
+                    <input type="text" class="form-control" value="08/03/2020 - 08/11/2020" readonly>
+                </div>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Filter By
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">All Types</a></li>
+                        <li><a class="dropdown-item" href="#">Video Call</a></li>
+                        <li><a class="dropdown-item" href="#">Audio Call</a></li>
+                        <li><a class="dropdown-item" href="#">Direct Visit</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+
+            </div>
+        </div>
+
+        <div id="appointmentsList">
+
+            <div class="appt-card d-flex align-items-center" data-status="upcoming">
+                <div class="d-flex align-items-center flex-shrink-0" style="min-width:170px;">
+                    <img src="../page3/img/imgi_30_profile-01-DT2Z6e8O (2).jpg" alt="avatar Adrian" class="avatar">
+                    <div>
+                        <a href="#" class="apt-id">#Apt0001</a>
+                        <div class="apt-name">Adrian</div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1 d-flex align-items-center justify-content-between gap-3"
+                    style="padding-left:12px;">
+
+                    <div>
+                        <div class="datetime"><i class="bi bi-clock-history me-2" style="color:var(--accent)"></i>11 Nov
+                            2025 10.45 AM</div>
+                        <div class="sub-info mt-1">General Visit &nbsp; | &nbsp; <strong>Video Call</strong></div>
+                    </div>
+
+                    <div class="col-divider d-none d-lg-block"></div>
+
+                    <div style="min-width:230px;">
+                        <div class="d-flex align-items-center mb-2 contact-info">
+                            <i class="bi bi-envelope me-2"></i> <span class="me-3">adrian@example.com</span>
+                        </div>
+                        <div class="d-flex align-items-center contact-info">
+                            <i class="bi bi-telephone me-2"></i> <span>+1 504 368 6874</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <div class="action-circles d-flex align-items-center">
+                            <button class="circle" title="View"><i class="bi bi-eye"></i></button>
+                            <button class="circle" title="Call"><i class="bi bi-headset"></i></button>
+                            <button class="circle" title="Cancel"><i class="bi bi-x-circle"></i></button>
+                        </div>
+
+                        <a href="#" class="start-now">Start Now</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="appt-card d-flex align-items-center" data-status="upcoming">
+                <div class="d-flex align-items-center flex-shrink-0" style="min-width:170px;">
+                    <img src="../page3/img/imgi_31_profile-02-CfwraHe7 (2).jpg" alt="avatar Kelly" class="avatar">
+                    <div>
+                        <a href="#" class="apt-id">#Apt0002</a>
+                        <span class="badge-new">New</span>
+                        <div class="apt-name">Kelly</div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1 d-flex align-items-center justify-content-between gap-3"
+                    style="padding-left:12px;">
+
+                    <div>
+                        <div class="datetime"><i class="bi bi-clock-history me-2" style="color:var(--accent)"></i>05 Nov
+                            2025 11.50 AM</div>
+                        <div class="sub-info mt-1">General Visit &nbsp; | &nbsp; <strong>Audio Call</strong></div>
+                    </div>
+
+                    <div class="col-divider d-none d-lg-block"></div>
+
+                    <div style="min-width:230px;">
+                        <div class="d-flex align-items-center mb-2 contact-info">
+                            <i class="bi bi-envelope me-2"></i> <span class="me-3">kelly@example.com</span>
+                        </div>
+                        <div class="d-flex align-items-center contact-info">
+                            <i class="bi bi-telephone me-2"></i> <span>+1 832 891 8403</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <div class="action-circles d-flex align-items-center">
+                            <button class="circle" title="View"><i class="bi bi-eye"></i></button>
+                            <button class="circle" title="Call"><i class="bi bi-headset"></i></button>
+                            <button class="circle" title="Cancel"><i class="bi bi-x-circle"></i></button>
+                        </div>
+
+                        <a href="#" class="start-now">Start Now</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="appt-card d-flex align-items-center" data-status="upcoming">
+                <div class="d-flex align-items-center flex-shrink-0" style="min-width:170px;">
+                    <img src="../page3/img/imgi_32_profile-03-ComJhJvI (2).jpg" alt="avatar Samuel" class="avatar">
+                    <div>
+                        <a href="#" class="apt-id">#Apt0003</a>
+                        <div class="apt-name">Samuel</div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1 d-flex align-items-center justify-content-between gap-3"
+                    style="padding-left:12px;">
+
+                    <div>
+                        <div class="datetime"><i class="bi bi-clock-history me-2" style="color:var(--accent)"></i>27 Oct
+                            2025 09.30 AM</div>
+                        <div class="sub-info mt-1">General Visit &nbsp; | &nbsp; <strong>Video Call</strong></div>
+                    </div>
+
+                    <div class="col-divider d-none d-lg-block"></div>
+
+                    <div style="min-width:230px;">
+                        <div class="d-flex align-items-center mb-2 contact-info">
+                            <i class="bi bi-envelope me-2"></i> <span class="me-3">samuel@example.com</span>
+                        </div>
+                        <div class="d-flex align-items-center contact-info">
+                            <i class="bi bi-telephone me-2"></i> <span>+1 749 104 6291</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <div class="action-circles d-flex align-items-center">
+                            <button class="circle" title="View"><i class="bi bi-eye"></i></button>
+                            <button class="circle" title="Call"><i class="bi bi-headset"></i></button>
+                            <button class="circle" title="Cancel"><i class="bi bi-x-circle"></i></button>
+                        </div>
+
+                        <a href="#" class="start-now">Start Now</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="appt-card d-flex align-items-center" data-status="upcoming">
+                <div class="d-flex align-items-center flex-shrink-0" style="min-width:170px;">
+                    <img src="../page3/img/imgi_33_patient-BuCIyGRS.jpg" alt="avatar Catherine" class="avatar">
+                    <div>
+                        <a href="#" class="apt-id">#Apt0004</a>
+                        <div class="apt-name">Catherine</div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1 d-flex align-items-center justify-content-between gap-3"
+                    style="padding-left:12px;">
+
+                    <div>
+                        <div class="datetime"><i class="bi bi-clock-history me-2" style="color:var(--accent)"></i>18 Oct
+                            2025 12.20 PM</div>
+                        <div class="sub-info mt-1">General Visit &nbsp; | &nbsp; <strong>Direct Visit</strong></div>
+                    </div>
+
+                    <div class="col-divider d-none d-lg-block"></div>
+
+                    <div style="min-width:230px;">
+                        <div class="d-flex align-items-center mb-2 contact-info">
+                            <i class="bi bi-envelope me-2"></i> <span class="me-3">catherine@example.com</span>
+                        </div>
+                        <div class="d-flex align-items-center contact-info">
+                            <i class="bi bi-telephone me-2"></i> <span>+1 584 920 7183</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <div class="action-circles d-flex align-items-center">
+                            <button class="circle" title="View"><i class="bi bi-eye"></i></button>
+                            <button class="circle" title="Call"><i class="bi bi-headset"></i></button>
+                            <button class="circle" title="Cancel"><i class="bi bi-x-circle"></i></button>
+                        </div>
+
+                        <a href="#" class="start-now">Start Now</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="d-flex justify-content-center mt-3">
+            <button class="btn btn-outline-secondary">Load More</button>
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctor Grid</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="Home">
+    <nav class="navbar navbar-expand-xl shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="#"><img src="imgi_1_logo.svg" alt="" width="150px" /></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
+          aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarScroll">
+          <ul class="navbar-nav m-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px">
+            <li class="nav-item links fw-bold dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Home
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item">Another action</li>
+                <li class="dropdown-item">Something else here</li>
+              </ul>
+            </li>
+            <li class="nav-item links fw-bold dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Doctors
+              </a>
+              <ul class="dropdown-menu row">
+                <li class="dropdown-item">Action</li>
+                <li class="dropdown-item">Another action</li>
+                <li>
+                  <hr class="dropdown-divider" />
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#">Something else here</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item links fw-bold dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Pateints
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item">Action</li>
+                <li class="dropdown-item">Another action</li>
+                <li>
+                  <hr class="dropdown-divider" />
+                </li>
+                <li class="dropdown-item">Something else here</li>
+              </ul>
+            </li>
+            <li class="nav-item links fw-bold dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Pharmacy
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item">Action</li>
+                <li class="dropdown-item">Another action</li>
+                <li class="dropdown-item">Something else here</li>
+              </ul>
+            </li>
+            <li class="nav-item links fw-bold dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Pages
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item">Action</li>
+                <li class="dropdown-item">Another action</li>
+                <li class="dropdown-item">Something else here</li>
+              </ul>
+            </li>
+            <li class="nav-item links fw-bold dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Blog
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item">Action</li>
+                <li class="dropdown-item">Another action</li>
+                <li class="dropdown-item">Something else here</li>
+              </ul>
+            </li>
+            <li class="nav-item links fw-bold dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Admins
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item">Admin</li>
+                <li class="dropdown-item">Pharmacy Admin</li>
+              </ul>
+            </li>
+          </ul>
+          <form class="d-flex" role="search">
+            <button class="btn border rounded-pill text-white fw-bold px-3 py-2 ms-5" type="submit"
+              style="background-color: #08a2de">
+              <i class="bi bi-lock"></i> Sing Up
+            </button>
+            <button class="btn border rounded-pill text-white fw-bold px-3 py-2 mx-3" type="submit"
+              style="background-color: #012047">
+              <i class="bi bi-person-check"></i> Register
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <header class="hero">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center mb-1">
+          <li class="breadcrumb-item"><a href="#"><i class="bi bi-house-door"></i></a> Doctor</li>
+          <li class="breadcrumb-item active" aria-current="page">Doctor Grid</li>
+        </ol>
+      </nav>
+
+      <h1 class="display-6">Doctor Grid</h1>
+
+      <div class="search-pill mt-3">
+        <form class="row g-2 align-items-center">
+          <div class="col-12 col-md-5">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="text" class="form-control" placeholder="Search for Doctors, Hospitals, Clinics">
+            </div>
+          </div>
+
+          <div class="col-8 col-md-3">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+              <input type="text" class="form-control" placeholder="Location">
+            </div>
+          </div>
+
+          <div class="col-4 col-md-2">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+              <input type="date" class="form-control">
+            </div>
+          </div>
+
+          <div class="col-12 col-md-2 text-md-end">
+            <button type="submit" class="btn btn-primary search-btn"><i class="bi bi-search me-2"></i>Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card card-doctor">
+          <div class="img-wrap">
+            <img src="imgi_21_doctor-grid-01.jpg" alt="Dr Michael Brown" class="img-top">
+            <div class="rating-pill">5.0 <i class="bi bi-star-fill"></i></div>
+            <div class="fav-circle"><i class="bi bi-heart"></i></div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="specialty">Psychologist</div>
+              <div class="available-badge">Available</div>
+            </div>
+            <h5 class="mt-3 mb-1">Dr. Michael Brown</h5>
+            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Minneapolis, MN <span class="ms-2">• 30 Min</span>
+            </p>
+            <p class="mb-0 text-muted">Consultation Fees</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="consult-price">$650</div>
+              <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card card-doctor">
+          <div class="img-wrap">
+            <img src="imgi_22_doctor-grid-02.jpg" alt="Dr Nicholas Tello" class="img-top">
+            <div class="rating-pill">4.6 <i class="bi bi-star-fill"></i></div>
+            <div class="fav-circle"><i class="bi bi-heart"></i></div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="specialty">Pediatrician</div>
+              <div class="available-badge">Available</div>
+            </div>
+            <h5 class="mt-3 mb-1">Dr. Nicholas Tello</h5>
+            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Ogden, IA <span class="ms-2">• 60 Min</span></p>
+            <p class="mb-0 text-muted">Consultation Fees</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="consult-price">$400</div>
+              <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card card-doctor">
+          <div class="img-wrap">
+            <img src="imgi_23_doctor-grid-03.jpg" alt="Dr Harold Bryant" class="img-top">
+            <div class="rating-pill">4.8 <i class="bi bi-star-fill"></i></div>
+            <div class="fav-circle"><i class="bi bi-heart"></i></div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="specialty">Neurologist</div>
+              <div class="available-badge">Available</div>
+            </div>
+            <h5 class="mt-3 mb-1">Dr. Harold Bryant</h5>
+            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Winona, MS <span class="ms-2">• 30 Min</span></p>
+            <p class="mb-0 text-muted">Consultation Fees</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="consult-price">$500</div>
+              <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card card-doctor">
+          <div class="img-wrap">
+            <img src="imgi_24_doctor-grid-04.jpg" alt="Dr Sandra Jones" class="img-top">
+            <div class="rating-pill">4.8 <i class="bi bi-star-fill"></i></div>
+            <div class="fav-circle"><i class="bi bi-heart"></i></div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="specialty">Cardiologist</div>
+              <div class="available-badge">Available</div>
+            </div>
+            <h5 class="mt-3 mb-1">Dr. Sandra Jones</h5>
+            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> Beckley, WV <span class="ms-2">• 30 Min</span></p>
+            <p class="mb-0 text-muted">Consultation Fees</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <div class="consult-price">$550</div>
+              <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+
+
+
+
+
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card card-doctor">
+          <div class="position-relative">
+            <img src="imgi_25_doctor-grid-05.jpg" alt="Dr Charles Scott">
+            <div class="rating-badge">4.2 ★</div>
+            <div class="fav-btn"><i class="bi bi-heart"></i></div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div class="specialty text-success">Neurologist</div>
+              <div class="available">Available</div>
+            </div>
+            <h5 class="mt-2">Dr. Charles Scott</h5>
+            <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> Hamshire, TX • 30 Min</p>
+            <p class="mb-1">Consultation Fees</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="consult-fees">$600</span>
+              <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card card-doctor">
+          <div class="position-relative">
+            <img src="imgi_26_doctor-grid-06.jpg" alt="Dr Robert Thomas">
+            <div class="rating-badge">4.2★</div>
+            <div class="fav-btn"><i class="bi bi-heart"></i></div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div class="specialty text-primary">Cardiologist</div>
+              <div class="available">Available</div>
+            </div>
+            <h5 class="mt-2">Dr. Robert Thomas</h5>
+            <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> Oakland, CA • 30 Min</p>
+            <p class="mb-1">Consultation Fees</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="consult-fees">$450</span>
+              <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card card-doctor">
+          <div class="position-relative">
+            <img src="imgi_27_doctor-grid-07.jpg" alt="Dr Margaret Koller">
+            <div class="rating-badge">4.7★</div>
+            <div class="fav-btn"><i class="bi bi-heart"></i></div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div class="specialty text-info">Psychologist</div>
+              <div class="available">Available</div>
+            </div>
+            <h5 class="mt-2">Dr. Margaret Koller</h5>
+            <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> Killeen, TX • 30 Min</p>
+            <p class="mb-1">Consultation Fees</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="consult-fees">$450</span>
+              <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card card-doctor">
+          <div class="position-relative">
+            <img src="imgi_28_doctor-grid-08.jpg" alt="Dr Cath Busick">
+            <div class="rating-badge">4.7★</div>
+            <div class="fav-btn"><i class="bi bi-heart"></i></div>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div class="specialty text-danger">Pediatrician</div>
+              <div class="unavailable">Unavailable</div>
+            </div>
+            <h5 class="mt-2">Dr. Cath Busick</h5>
+            <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> Schenectady, NY • 30 Min</p>
+            <p class="mb-1">Consultation Fees</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="consult-fees">$750</span>
+              <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+    <div class="container py-5">
+      <div class="row g-4">
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-doctor">
+            <div class="position-relative">
+              <img src="imgi_29_doctor-grid-09.jpg" alt="Dr Travis Barton">
+              <div class="rating-badge">4.9★</div>
+              <div class="fav-btn"><i class="bi bi-heart"></i></div>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div class="specialty text-info">Psychologist</div>
+                <div class="available">Available</div>
+              </div>
+              <h5 class="mt-2">Dr. Travis Barton</h5>
+              <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> Metairie, LA • 60 Min</p>
+              <p class="mb-1">Consultation Fees</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="consult-fees">$480</span>
+                <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-doctor">
+            <div class="position-relative">
+              <img src="imgi_30_doctor-grid-10.jpg" alt="Dr Daisy Malcolm">
+              <div class="rating-badge">5.0★</div>
+              <div class="fav-btn"><i class="bi bi-heart"></i></div>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div class="specialty text-danger">Gastroenterology</div>
+                <div class="available">Available</div>
+              </div>
+              <h5 class="mt-2">Dr. Daisy Malcolm</h5>
+              <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> Lexington, KY • 60 Min</p>
+              <p class="mb-1">Consultation Fees</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="consult-fees">$520</span>
+                <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-doctor">
+            <div class="position-relative">
+              <img src="imgi_31_doctor-grid-11.jpg" alt="Dr Tyrone Patrick">
+              <div class="rating-badge">4.4★</div>
+              <div class="fav-btn"><i class="bi bi-heart"></i></div>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div class="specialty text-primary">Cardiologist</div>
+                <div class="unavailable">Unavailable</div>
+              </div>
+              <h5 class="mt-2">Dr. Tyrone Patrick</h5>
+              <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> Clark Fork, ID • 30 Min</p>
+              <p class="mb-1">Consultation Fees</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="consult-fees">$360</span>
+                <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-doctor">
+            <div class="position-relative">
+              <img src="imgi_32_doctor-grid-12.jpg" alt="Dr Ann Bell">
+              <div class="rating-badge">4.2★</div>
+              <div class="fav-btn"><i class="bi bi-heart"></i></div>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div class="specialty text-pink">Pediatrician</div>
+                <div class="unavailable">Unavailable</div>
+              </div>
+              <h5 class="mt-2">Dr. Ann Bell</h5>
+              <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> Minneapolis, MN • 30 Min</p>
+              <p class="mb-1">Consultation Fees</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="consult-fees">$630</span>
+                <button class="btn btn-dark book-btn"><i class="bi bi-calendar-check me-2"></i>Book Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-5">
+        <button class="btn btn-primary load-btn">Load More 425 Doctors</button>
+      </div>
+    </div>
+    <!-- footer -->
+
+    <footer class="bg-light text-dark pt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">Company</h6>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-decoration-none text-dark footer-link">About</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Features</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Works</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Careers</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Locations</a></li>
+            </ul>
+          </div>
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">Treatments</h6>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Dental</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Cardiac</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Spinal Cord</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Hair Growth</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Anemia & Disorder</a></li>
+            </ul>
+          </div>
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">Specialities</h6>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Transplant</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Cardiologist</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Oncology</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Pediatrics</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Gynacology</a></li>
+            </ul>
+          </div>
+          <div class="col-md-2 mb-3">
+            <h6 class="fw-bold">Utilities</h6>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Pricing</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Contact</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Request A Quote</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Premium Membership</a></li>
+              <li><a href="#" class="text-decoration-none text-dark footer-link">Integrations</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-3">
+            <h6 class="fw-bold">Newsletter</h6>
+            <p class="small">Subscribe & Stay Updated from the Doccure</p>
+            <form class="d-flex">
+              <input type="email" class="form-control me-2" placeholder="Enter Email Address">
+              <button class="btn btn-primary">Send</button>
+            </form>
+            <div class="mt-3">
+              <h6 class="fw-bold">Connect With Us</h6>
+              <a href="#" class="text-dark me-2 social-icon"><i class="bi bi-facebook fs-5"></i></a>
+              <a href="#" class="text-dark me-2 social-icon"><i class="bi bi-twitter fs-5"></i></a>
+              <a href="#" class="text-dark me-2 social-icon"><i class="bi bi-instagram fs-5"></i></a>
+              <a href="#" class="text-dark me-2 social-icon"><i class="bi bi-linkedin fs-5"></i></a>
+              <a href="#" class="text-dark social-icon"><i class="bi bi-pinterest fs-5"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center border-top pt-3 mt-3">
+          <p class="mb-0 text-muted">&copy; 2025 Doccure. All Rights Reserved</p>
+          <div>
+            <a href="#" class="text-decoration-none text-muted me-2">Legal Notice</a>
+            <a href="#" class="text-decoration-none text-muted me-2">Privacy Policy</a>
+            <a href="#" class="text-decoration-none text-muted">Refund Policy</a>
+          </div>
+          <div class="mt-2 mt-md-0">
+            <img src="imgi_38_card-01.svg" alt="Visa" width="40">
+            <img src="imgi_39_card-02.svg" alt="Mastercard" width="40">
+            <img src="imgi_40_card-03.svg" alt="Amex" width="40">
+            <img src="imgi_41_card-04.svg" alt="Discover" width="40">
+            <img src="imgi_42_card-05.svg" alt="stripe" width="40">
+            <img src="imgi_43_card-06.svg" alt="Paypal" width="40">
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"></script>
+</body>
+
+</html>

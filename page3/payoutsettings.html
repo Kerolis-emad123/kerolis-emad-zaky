@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payouts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f8f9fa;
+            --table-head: #eef4f8;
+            --badge-teal: #13a08a;
+        }
+
+        body {
+            background: var(--bg-page);
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial;
+        }
+
+        .page-title {
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9eef3;
+            margin-bottom: 20px;
+        }
+
+        .search-box .form-control {
+            border-radius: 10px 0 0 10px;
+            min-height: 44px;
+        }
+
+        .search-box .input-group-text {
+            background: white;
+            border-left: 0;
+            border-radius: 0 10px 10px 0;
+            min-height: 44px;
+        }
+
+        .table-wrap {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+        }
+
+        table thead {
+            background: var(--table-head);
+        }
+
+        table th,
+        table td {
+            vertical-align: middle;
+            border-top: none;
+        }
+
+        .badge-completed {
+            display: inline-block;
+            background: var(--badge-teal);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .pagination .page-link {
+            border-radius: 50% !important;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+        }
+
+        .mb-4-custom {
+            margin-bottom: 1.25rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container my-5">
+
+        <div class="d-flex justify-content-between align-items-center page-title">
+            <h3 class="mb-0">Payouts</h3>
+        </div>
+
+        <div class="row mb-4-custom">
+            <div class="col-lg-4 col-md-6">
+                <div class="input-group search-box">
+                    <input id="tableSearch" type="text" class="form-control" placeholder="Search">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <div class="table-responsive">
+                <table id="payoutsTable" class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Date</th>
+                            <th style="width: 35%;">Payment Method</th>
+                            <th style="width: 20%;">Amount</th>
+                            <th style="width: 20%;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>24 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$300</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>24 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$200</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>25 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$300</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>24 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$300</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>24 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$300</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>24 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$300</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>27 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$200</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>29 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$350</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>24 Mar 2025</td>
+                            <td>Paypal</td>
+                            <td>$100</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>04 Apr 2025</td>
+                            <td>Paypal</td>
+                            <td>$180</td>
+                            <td><span class="badge-completed">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <nav aria-label="Payouts pagination" class="mt-4">
+            <ul class="pagination justify-content-center mb-0">
+                <li class="page-item">
+                    <a class="page-link" href="#" aria-label="Previous"><i class="bi bi-chevron-left"></i></a>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">1</a></li>
+                <li class="page-item active" aria-current="page"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">4</a></li>
+                <li class="page-item"><a class="page-link" href="#">…</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#" aria-label="Next"><i class="bi bi-chevron-right"></i></a>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

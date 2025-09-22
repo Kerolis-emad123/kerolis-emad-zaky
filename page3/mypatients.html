@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Patients</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #1e6ed3;
+            --muted: #6b7280;
+            --card-radius: 14px;
+            --gap: 10px;
+        }
+
+        body {
+            background: #f6f8fb;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #0f1724;
+        }
+
+        .page-header {
+            padding: 28px 0 8px;
+        }
+
+        .page-header h1 {
+            color: #073763;
+            font-weight: 700;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .status-pill .btn {
+            border-radius: 999px;
+            padding: .5rem .8rem;
+            font-weight: 600;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--gap);
+            margin-top: 18px;
+        }
+
+        .patient-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            padding: 18px;
+            box-shadow: 0 10px 28px rgba(18, 38, 63, 0.06);
+            border: 0;
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .patient-top {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .patient-meta .patient-id {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .patient-meta h5 {
+            margin: 4px 0 6px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .patient-small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .appoint-box {
+            background: #eef6ff;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .appoint-line {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 14px;
+            color: #0f1724;
+        }
+
+        .appoint-line .bi {
+            font-size: 18px;
+            color: var(--accent);
+            min-width: 18px;
+        }
+
+        .card-footer-small {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .small-icon {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .search-input {
+            max-width: 320px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-4">
+        <div class="d-flex align-items-center justify-content-between page-header">
+            <div>
+                <h1>My Patients</h1>
+                <div class="mt-3 d-flex align-items-center gap-2 status-pill">
+                    <button id="btnActive" class="btn btn-primary btn-sm d-flex align-items-center"
+                        data-status="active">
+                        Active <span id="countActive" class="badge bg-white text-primary ms-2">0</span>
+                    </button>
+                    <button id="btnInactive" class="btn btn-outline-secondary btn-sm d-flex align-items-center"
+                        data-status="inactive">
+                        InActive <span id="countInactive" class="badge bg-white text-secondary ms-2">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <div class="input-group input-group-sm me-2">
+                    <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                    <input id="dateRange" class="form-control form-control-sm" type="text"
+                        placeholder="22 September 25 - 22 Sept" aria-label="Date range">
+                </div>
+                <div class="dropdown me-2">
+                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-funnel"></i> Filter By
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end p-3" style="min-width:220px">
+                        <div class="mb-2">
+                            <label class="form-label mb-1 small">Gender</label>
+                            <select id="filterGender" class="form-select form-select-sm">
+                                <option value="all">All</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label mb-1 small">Blood Group</label>
+                            <select id="filterBlood" class="form-select form-select-sm">
+                                <option value="all">All</option>
+                                <option value="A+">A+</option>
+                                <option value="B+">B+</option>
+                                <option value="AB+">AB+</option>
+                                <option value="O+">O+</option>
+                                <option value="B-">B-</option>
+                            </select>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button id="clearFilters" class="btn btn-sm btn-outline-secondary">Clear</button>
+                        </div>
+                    </ul>
+                </div>
+                <div class="input-group input-group-sm search-input">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="searchBox" type="search" class="form-control form-control-sm" placeholder="Search"
+                        aria-label="Search">
+                </div>
+            </div>
+        </div>
+        <div id="cardsGrid" class="cards-grid">
+            <div class="patient-card" data-name="Adrian" data-status="active" data-gender="Male" data-blood="AB+">
+                <div>
+                    <div class="patient-top">
+                        <img class="avatar" src="../page3/img/imgi_30_profile-01-DT2Z6e8O (2).jpg" alt="avatar Adrian">
+                        <div class="patient-meta">
+                            <a href="#" class="patient-id">#Apt0001</a>
+                            <h5>Adrian</h5>
+                            <div class="patient-small">Age : 42 &nbsp; | &nbsp; Male &nbsp; | &nbsp; AB+</div>
+                        </div>
+                    </div>
+
+                    <div class="appoint-box">
+                        <div class="appoint-line"><i class="bi bi-clock-fill"></i> 11 Nov 2025 10.45 AM</div>
+                        <div class="appoint-line"><i class="bi bi-geo-alt-fill"></i> Alabama, USA</div>
+                    </div>
+                </div>
+
+                <div class="card-footer-small">
+                    <i class="bi bi-calendar-event small-icon"></i>
+                    <div>Last Booking 27 Feb 2025</div>
+                </div>
+            </div>
+
+            <div class="patient-card" data-name="Kelly Stevens" data-status="active" data-gender="Female"
+                data-blood="O+">
+                <div>
+                    <div class="patient-top">
+                        <img class="avatar" src="../page3/img/imgi_31_profile-02-CfwraHe7 (2).jpg" alt="avatar Kelly">
+                        <div class="patient-meta">
+                            <a href="#" class="patient-id">#Apt0002</a>
+                            <h5>Kelly Stevens</h5>
+                            <div class="patient-small">Age : 37 &nbsp; | &nbsp; Female &nbsp; | &nbsp; O+</div>
+                        </div>
+                    </div>
+
+                    <div class="appoint-box">
+                        <div class="appoint-line"><i class="bi bi-clock-fill"></i> 05 Nov 2025 11.50 AM</div>
+                        <div class="appoint-line"><i class="bi bi-geo-alt-fill"></i> San Diego, USA</div>
+                    </div>
+                </div>
+
+                <div class="card-footer-small">
+                    <i class="bi bi-calendar-event small-icon"></i>
+                    <div>Last Booking 20 Mar 2025</div>
+                </div>
+            </div>
+
+            <div class="patient-card" data-name="Samuel James" data-status="active" data-gender="Male" data-blood="B+">
+                <div>
+                    <div class="patient-top">
+                        <img class="avatar" src="../page3/img/imgi_32_profile-03-ComJhJvI (2).jpg" alt="avatar Samuel">
+                        <div class="patient-meta">
+                            <a href="#" class="patient-id">#Apt0003</a>
+                            <h5>Samuel James</h5>
+                            <div class="patient-small">Age : 43 &nbsp; | &nbsp; Male &nbsp; | &nbsp; B+</div>
+                        </div>
+                    </div>
+
+                    <div class="appoint-box">
+                        <div class="appoint-line"><i class="bi bi-clock-fill"></i> 27 Oct 2025 09.30 AM</div>
+                        <div class="appoint-line"><i class="bi bi-geo-alt-fill"></i> Chicago, USA</div>
+                    </div>
+                </div>
+
+                <div class="card-footer-small">
+                    <i class="bi bi-calendar-event small-icon"></i>
+                    <div>Last Booking 12 Mar 2025</div>
+                </div>
+            </div>
+
+            <div class="patient-card" data-name="Catherine Gracey" data-status="inactive" data-gender="Female"
+                data-blood="AB-">
+                <div>
+                    <div class="patient-top">
+                        <img class="avatar" src="../page3/img/imgi_33_patient-BuCIyGRS.jpg" alt="avatar Catherine">
+                        <div class="patient-meta">
+                            <a href="#" class="patient-id">#Apt0004</a>
+                            <h5>Catherine Gracey</h5>
+                            <div class="patient-small">Age : 36 &nbsp; | &nbsp; Female &nbsp; | &nbsp; AB-</div>
+                        </div>
+                    </div>
+
+                    <div class="appoint-box">
+                        <div class="appoint-line"><i class="bi bi-clock-fill"></i> 18 Oct 2025 12.20 PM</div>
+                        <div class="appoint-line"><i class="bi bi-geo-alt-fill"></i> Los Angeles, USA</div>
+                    </div>
+                </div>
+
+                <div class="card-footer-small">
+                    <i class="bi bi-calendar-event small-icon"></i>
+                    <div>Last Booking 27 Feb 2025</div>
+                </div>
+            </div>
+
+            <div class="patient-card" data-name="Robert Miller" data-status="active" data-gender="Male" data-blood="A+">
+                <div>
+                    <div class="patient-top">
+                        <img class="avatar" src="../page3/img/imgi_33_profile-04-CEtoD4p6 (2).jpg" alt="avatar Robert">
+                        <div class="patient-meta">
+                            <a href="#" class="patient-id">#Apt0005</a>
+                            <h5>Robert Miller</h5>
+                            <div class="patient-small">Age : 38 &nbsp; | &nbsp; Male &nbsp; | &nbsp; A+</div>
+                        </div>
+                    </div>
+
+                    <div class="appoint-box">
+                        <div class="appoint-line"><i class="bi bi-clock-fill"></i> 10 Oct 2025 11.30 AM</div>
+                        <div class="appoint-line"><i class="bi bi-geo-alt-fill"></i> Dallas, USA</div>
+                    </div>
+                </div>
+
+                <div class="card-footer-small">
+                    <i class="bi bi-calendar-event small-icon"></i>
+                    <div>Last Booking 18 Feb 2025</div>
+                </div>
+            </div>
+
+            <div class="patient-card" data-name="Anderea Kearns" data-status="inactive" data-gender="Female"
+                data-blood="B-">
+                <div>
+                    <div class="patient-top">
+                        <img class="avatar" src="../page3/img/imgi_34_profile-05-C4xc7dns (2).jpg" alt="avatar Anderea">
+                        <div class="patient-meta">
+                            <a href="#" class="patient-id">#Apt0006</a>
+                            <h5>Anderea Kearns</h5>
+                            <div class="patient-small">Age : 40 &nbsp; | &nbsp; Female &nbsp; | &nbsp; B-</div>
+                        </div>
+                    </div>
+
+                    <div class="appoint-box">
+                        <div class="appoint-line"><i class="bi bi-clock-fill"></i> 26 Sep 2025 10.20 AM</div>
+                        <div class="appoint-line"><i class="bi bi-geo-alt-fill"></i> San Francisco, USA</div>
+                    </div>
+                </div>
+
+                <div class="card-footer-small">
+                    <i class="bi bi-calendar-event small-icon"></i>
+                    <div>Last Booking 11 Feb 2025</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Requests</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0b3a52;
+            --muted: #6b7b86;
+            --card-bg: #ffffff;
+            --page-bg: #f5fbff;
+            --green: #20b038;
+            --red: #e33a3a;
+            --purple: #7b56ff;
+        }
+
+        body {
+            background: var(--page-bg);
+            color: var(--accent);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container-page {
+            max-width: 980px;
+            margin-top: 36px;
+            margin-bottom: 60px;
+        }
+
+        .requests-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .requests-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--accent);
+        }
+
+        .appt-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(12, 41, 65, 0.06);
+            border: 1px solid rgba(12, 41, 65, 0.04);
+        }
+
+        .appt-card+.appt-card {
+            margin-top: 18px;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 2px 6px rgba(7, 58, 82, 0.06);
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .apt-id {
+            color: #0b77c8;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .apt-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 4px;
+            color: var(--accent);
+        }
+
+        .small-muted {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .type-title {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 15px;
+        }
+
+        .action-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 14px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .action-links a.accept {
+            color: var(--green);
+        }
+
+        .action-links a.reject {
+            color: var(--red);
+        }
+
+        .badge-new {
+            background: linear-gradient(90deg, #8b6bff, #7b56ff);
+            color: #fff;
+            font-weight: 600;
+            font-size: 11px;
+            padding: 4px 7px;
+            border-radius: 12px;
+            margin-left: 8px;
+        }
+
+        .info-dot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(11, 58, 82, 0.07);
+            color: var(--accent);
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+
+        .load-more {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container container-page">
+        <div class="requests-header">
+            <h1>Requests</h1>
+
+            <div class="d-flex align-items-center gap-2">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Last 7 Days
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Last 24 Hours</a></li>
+                        <li><a class="dropdown-item" href="#">Last 7 Days</a></li>
+                        <li><a class="dropdown-item" href="#">Last 30 Days</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="list-appointments">
+
+            <div class="appt-card d-flex align-items-center">
+                <div class="d-flex align-items-center col-12 col-md-4 pe-3">
+                    <img src="../page3/img/imgi_30_profile-01-DT2Z6e8O (2).jpg" alt="avatar Adrian" class="avatar">
+                    <div>
+                        <a href="#" class="apt-id">#Apt0001</a>
+                        <span class="badge-new">New</span>
+                        <div class="apt-name">Adrian</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex flex-column px-3 py-2 small-muted">
+                    <div class="d-flex align-items-center mb-1">
+                        <i class="bi bi-clock-history me-2" style="font-size:18px;color:var(--accent)"></i>
+                        <div style="font-weight:600;">11 Nov 2025 10.45 AM</div>
+                    </div>
+                    <div style="font-size:15px; font-weight:500; color: #113246;">Consultation for Dental</div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex align-items-center justify-content-between px-3">
+                    <div>
+                        <div class="type-title">Type of Appointment</div>
+                        <div class="d-flex align-items-center small-muted" style="margin-top:6px;">
+                            <i class="bi bi-camera-video-fill me-2" style="font-size:18px; color:#1e7ad6;"></i>
+                            <div>Video Call</div>
+                        </div>
+                    </div>
+
+                    <div class="action-links d-flex align-items-center">
+                        <a href="#" class="accept"><i class="bi bi-check-circle-fill"></i> Accept</a>
+                        <span
+                            style="width:1px;height:28px;background:rgba(0,0,0,0.08);display:inline-block;margin:0 10px;"></span>
+                        <a href="#" class="reject"><i class="bi bi-x-circle-fill"></i> Reject</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="appt-card d-flex align-items-center">
+                <div class="d-flex align-items-center col-12 col-md-4 pe-3">
+                    <img src="../page3/img/imgi_31_profile-02-CfwraHe7 (2).jpg" alt="avatar Kelly" class="avatar">
+                    <div>
+                        <a href="#" class="apt-id">#Apt0002</a>
+                        <div class="apt-name">Kelly</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex flex-column px-3 py-2 small-muted">
+                    <div class="d-flex align-items-center mb-1">
+                        <i class="bi bi-clock-history me-2" style="font-size:18px;color:var(--accent)"></i>
+                        <div style="font-weight:600;">10 Nov 2025 02.00 PM</div>
+                    </div>
+                    <div style="font-size:15px; font-weight:500; color: #113246;">Consultation for Dental</div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex align-items-center justify-content-between px-3">
+                    <div>
+                        <div class="type-title">Type of Appointment</div>
+                        <div class="d-flex align-items-center small-muted" style="margin-top:6px;">
+                            <i class="bi bi-house-door-fill me-2" style="font-size:18px; color:#2ca34a;"></i>
+                            <div>Direct Visit</div>
+                            <span class="info-dot ms-2"><i class="bi bi-info-lg"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="action-links d-flex align-items-center">
+                        <a href="#" class="accept"><i class="bi bi-check-circle-fill"></i> Accept</a>
+                        <span
+                            style="width:1px;height:28px;background:rgba(0,0,0,0.08);display:inline-block;margin:0 10px;"></span>
+                        <a href="#" class="reject"><i class="bi bi-x-circle-fill"></i> Reject</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="appt-card d-flex align-items-center">
+                <div class="d-flex align-items-center col-12 col-md-4 pe-3">
+                    <img src="../page3/img/imgi_32_profile-03-ComJhJvI (2).jpg" alt="avatar Samuel" class="avatar">
+                    <div>
+                        <a href="#" class="apt-id">#Apt0001</a>
+                        <div class="apt-name">Samuel</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex flex-column px-3 py-2 small-muted">
+                    <div class="d-flex align-items-center mb-1">
+                        <i class="bi bi-clock-history me-2" style="font-size:18px;color:var(--accent)"></i>
+                        <div style="font-weight:600;">08 Nov 2025 08.30 AM</div>
+                    </div>
+                    <div style="font-size:15px; font-weight:500; color: #113246;">Consultation for Dental</div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex align-items-center justify-content-between px-3">
+                    <div>
+                        <div class="type-title">Type of Appointment</div>
+                        <div class="d-flex align-items-center small-muted" style="margin-top:6px;">
+                            <i class="bi bi-telephone-fill me-2" style="font-size:18px;color:#5b2aa8;"></i>
+                            <div>Audio Call</div>
+                        </div>
+                    </div>
+
+                    <div class="action-links d-flex align-items-center">
+                        <a href="#" class="accept"><i class="bi bi-check-circle-fill"></i> Accept</a>
+                        <span
+                            style="width:1px;height:28px;background:rgba(0,0,0,0.08);display:inline-block;margin:0 10px;"></span>
+                        <a href="#" class="reject"><i class="bi bi-x-circle-fill"></i> Reject</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="appt-card d-flex align-items-center">
+                <div class="d-flex align-items-center col-12 col-md-4 pe-3">
+                    <img src="../page3/img/imgi_33_patient-BuCIyGRS.jpg" alt="avatar Anderea" class="avatar">
+                    <div>
+                        <a href="#" class="apt-id">#Apt0001</a>
+                        <div class="apt-name">Anderea</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex flex-column px-3 py-2 small-muted">
+                    <div class="d-flex align-items-center mb-1">
+                        <i class="bi bi-clock-history me-2" style="font-size:18px;color:var(--accent)"></i>
+                        <div style="font-weight:600;">05 Nov 2025 11.00 AM</div>
+                    </div>
+                    <div style="font-size:15px; font-weight:500; color: #113246;">Consultation for Dental</div>
+                </div>
+
+                <div class="col-12 col-md-4 d-flex align-items-center justify-content-between px-3">
+                    <div>
+                        <div class="type-title">Type of Appointment</div>
+                        <div class="d-flex align-items-center small-muted" style="margin-top:6px;">
+                            <i class="bi bi-telephone-fill me-2" style="font-size:18px;color:#5b2aa8;"></i>
+                            <div>Audio Call</div>
+                        </div>
+                    </div>
+
+                    <div class="action-links d-flex align-items-center">
+                        <a href="#" class="accept"><i class="bi bi-check-circle-fill"></i> Accept</a>
+                        <span
+                            style="width:1px;height:28px;background:rgba(0,0,0,0.08);display:inline-block;margin:0 10px;"></span>
+                        <a href="#" class="reject"><i class="bi bi-x-circle-fill"></i> Reject</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        >
+        <div class="load-more">
+            <button class="btn btn-outline-secondary">Load More</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

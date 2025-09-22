@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Social Media</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .section-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px auto;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .btn-add {
+            background: linear-gradient(90deg, #007bff, #00c6ff);
+            border: none;
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .social-row {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="section-box">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="section-title">Social Media</h5>
+                <button id="addSocialBtn" class="btn btn-add">Add New Social Media</button>
+            </div>
+
+            <div id="socialContainer">
+                <div class="row social-row">
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option selected>Linkedin</option>
+                            <option>Twitter</option>
+                            <option>Instagram</option>
+                            <option>Facebook</option>
+                            <option>Youtube</option>
+                            <option>TikTok</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="url" class="form-control" placeholder="Add Url" />
+                    </div>
+                </div>
+                <div class="row social-row">
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option>Linkedin</option>
+                            <option selected>Twitter</option>
+                            <option>Instagram</option>
+                            <option>Facebook</option>
+                            <option>Youtube</option>
+                            <option>TikTok</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="url" class="form-control" placeholder="Add Url" />
+                    </div>
+                </div>
+                <div class="row social-row">
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option>Linkedin</option>
+                            <option>Twitter</option>
+                            <option selected>Instagram</option>
+                            <option>Facebook</option>
+                            <option>Youtube</option>
+                            <option>TikTok</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="url" class="form-control" placeholder="Add Url" />
+                    </div>
+                </div>
+                <div class="row social-row">
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option>Linkedin</option>
+                            <option>Twitter</option>
+                            <option>Instagram</option>
+                            <option selected>Facebook</option>
+                            <option>Youtube</option>
+                            <option>TikTok</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-9">
+                        <input type="url" class="form-control" placeholder="Add Url" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
